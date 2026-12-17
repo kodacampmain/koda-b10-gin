@@ -1,0 +1,47 @@
+@HOST=localhost:9000
+
+### Get pesan hello
+GET /
+Host: {{HOST}}
+x-custom-header: hello
+Authorization: Bearer Token
+
+### Get pesan hello
+GET /b
+Host: {{HOST}}
+
+### Send Bodies
+POST /
+Host: {{HOST}}
+Content-Type: application/json
+
+{
+    "judul": "Avengers",
+    "genre": ["Action", "Sci-Fi"],
+    "rating": 9.5
+}
+
+### Send Bodies
+PATCH /
+Host: {{HOST}}
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 51
+
+title=Avengers&genre=Action&genre=Sci-Fi&rating=9.5
+
+### id and slug
+GET /article/99a/dokumen-asli-pendidikan
+Host: {{HOST}}
+
+### querystring
+GET /article/search?q=dokumen%20asli&page=1&tags=ekonomi&tags=pendidikan
+Host: {{HOST}}
+
+### products
+GET /products
+Host: {{HOST}}
+
+### product
+@id=66790979-9011-4fa8-a8e9-b9265aa73cb2
+GET /products/{{id}}
+Host: {{HOST}}
