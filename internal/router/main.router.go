@@ -45,6 +45,11 @@ func InitRouter(srv *gin.Engine, pool *pgxpool.Pool) {
 		var movies dto.Movies
 		if err := c.ShouldBindWith(&movies, binding.JSON); err != nil {
 			log.Println(err.Error())
+			// regexp.MustCompile(`Movies.Rating(.)*lte(.)*`)
+			// if strings.Contains(err.Error(), "Movies.Rating") {
+			// 	if strings.Contains()
+			// }
+			// apierror.GetMovieError()
 			c.JSON(http.StatusInternalServerError, dto.Response{
 				Msg:     "internal server error",
 				Success: false,

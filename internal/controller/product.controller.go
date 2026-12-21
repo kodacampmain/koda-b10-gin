@@ -1,9 +1,11 @@
 package controller
 
 import (
+	"errors"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	"github.com/kodacampmain/koda-b10-gin/internal/apierror"
 	"github.com/kodacampmain/koda-b10-gin/internal/dto"
 	"github.com/kodacampmain/koda-b10-gin/internal/service"
 )
@@ -38,6 +40,14 @@ func (p *ProductController) GetById(c *gin.Context) {
 	// price := c.Query("price")
 	product, err := p.ps.GetById(c.Request.Context(), id)
 	if err != nil {
+		if errors.Is(err, apierror.ErrNoProduct) {
+			c.JSON(http.StatusNotFound, dto.Response{
+				Msg:     err.Error(),
+				Success: false,
+				Data:    []any{},
+			})
+			return
+		}
 		c.JSON(http.StatusInternalServerError, dto.Response{
 			Msg:     err.Error(),
 			Success: false,

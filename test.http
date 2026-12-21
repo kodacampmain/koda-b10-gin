@@ -16,9 +16,9 @@ Host: {{HOST}}
 Content-Type: application/json
 
 {
-    "judul": "Avengers",
+    "judul": "Aveng",
     "genre": ["Action", "Sci-Fi"],
-    "rating": 9.5
+    "rating": 90.5
 }
 
 ### Send Bodies

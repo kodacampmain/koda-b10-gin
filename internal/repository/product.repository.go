@@ -27,6 +27,7 @@ func (pr *ProductRepository) GetAll(ctx context.Context) ([]model.Product, error
 		log.Println(err.Error())
 		return []model.Product{}, errors.New("internal server error")
 	}
+	defer rows.Close()
 	for rows.Next() {
 		var product model.Product
 		if err := rows.Scan(&product.Id, &product.Name, &product.Price, &product.Stock, &product.CategoryId); err != nil {

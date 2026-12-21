@@ -1,9 +1,9 @@
 package model
 
 type Product struct {
-	Id         string `db:"id" json:"id"`
-	Name       string `db:"name" json:"name"`
-	Price      int    `db:"price" json:"price"`
-	Stock      int    `db:"stock" json:"stock"`
-	CategoryId *int   `db:"category_id" json:"categoryId"`
+	Id         string `db:"id"`
+	Name       string `db:"name"`
+	Price      int    `db:"price"`
+	Stock      int    `db:"stock"`
+	CategoryId *int   `db:"category_id"`
 }
