@@ -2,7 +2,8 @@ package apierror
 
 import "errors"
 
-var ErrDuplicate = errors.New("email already used")
+var ErrDuplicate = errors.New("username already used")
+var ErrFailedRegister = errors.New("register failed")
 
 type userError struct {
 	Code  int

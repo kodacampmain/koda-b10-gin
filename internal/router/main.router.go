@@ -3,14 +3,17 @@ package router
 import (
 	"log"
 	"net/http"
+	"slices"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/kodacampmain/koda-b10-gin/internal/dto"
+	"github.com/kodacampmain/koda-b10-gin/internal/middleware"
 )
 
 func InitRouter(srv *gin.Engine, pool *pgxpool.Pool) {
+	srv.Use(middleware.Cors, middleware.Mid(1))
 	// setup route
 	srv.GET("/", func(c *gin.Context) {
 		// data := c.GetHeader("x-custom-header")
@@ -72,6 +75,11 @@ func InitRouter(srv *gin.Engine, pool *pgxpool.Pool) {
 			})
 			return
 		}
+		origin := c.GetHeader("Origin")
+		allowedOrigin := []string{"http://localhost:5500", "http://localhost:5450"}
+		if slices.Contains(allowedOrigin, origin) {
+			c.Header("Access-Control-Allow-Origin", origin)
+		}
 		c.JSON(http.StatusOK, dto.Response{
 			Msg:     "ok",
 			Success: true,
@@ -80,4 +88,17 @@ func InitRouter(srv *gin.Engine, pool *pgxpool.Pool) {
 	})
 	initArticleRouter(srv)
 	initProductRouter(srv, pool)
+	initAuthRouter(srv, pool)
+	// srv.OPTIONS("/*route", func(c *gin.Context) {
+	// 	origin := c.GetHeader("Origin")
+	// 	allowedOrigin := []string{"http://localhost:5500", "http://localhost:5450"}
+	// 	if slices.Contains(allowedOrigin, origin) {
+	// 		c.Header("Access-Control-Allow-Origin", origin)
+	// 	}
+	// 	allowedMethods := []string{http.MethodGet, http.MethodPost, http.MethodHead, http.MethodPatch}
+	// 	c.Header("Access-Control-Allow-Methods", strings.Join(allowedMethods, ", "))
+	// 	allowedHeaders := []string{"Content-Type", "Content-Length"}
+	// 	c.Header("Access-Control-Allow-Headers", strings.Join(allowedHeaders, ", "))
+	// 	c.AbortWithStatus(http.StatusNoContent)
+	// })
 }

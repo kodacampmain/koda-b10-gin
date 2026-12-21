@@ -45,3 +45,23 @@ Host: {{HOST}}
 @id=66790979-9011-4fa8-a8e9-b9265aa73cb2
 GET /products/{{id}}
 Host: {{HOST}}
+
+### Register
+POST /auth/new
+Host: {{HOST}}
+Content-Type: application/json
+
+{
+    "username": "dako",
+    "password": "12345"
+}
+
+### tes otorisasi via x-permission: products
+GET /products
+Host: {{HOST}}
+x-permission: products
+
+### tes otorisasi via x-permission: product
+GET /products/{{id}}
+Host: {{HOST}}
+x-permission: products, product

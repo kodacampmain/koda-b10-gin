@@ -15,6 +15,7 @@ func initArticleRouter(srv *gin.Engine) {
 		// q := c.Query("q")
 		// page := c.Query("page")
 		// tags := c.QueryArray("tags")
+
 		var articleQ dto.ArticleQuery
 		if err := c.ShouldBindQuery(&articleQ); err != nil {
 			log.Println(err.Error())
@@ -53,6 +54,11 @@ func initArticleRouter(srv *gin.Engine) {
 			})
 			return
 		}
+		// origin := c.GetHeader("Origin")
+		// allowedOrigin := []string{"http://localhost:5500", "http://localhost:5400"}
+		// if slices.Contains(allowedOrigin, origin) {
+		// 	c.Header("Access-Control-Allow-Origin", origin)
+		// }
 		c.JSON(http.StatusOK, dto.Response{
 			Msg:     "ok",
 			Success: true,
