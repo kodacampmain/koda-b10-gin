@@ -1,9 +1,14 @@
 package main
 
 import (
+	"fmt"
 	"log"
+	"os"
+	"runtime"
+	"strconv"
 
 	"github.com/gin-gonic/gin"
+	"github.com/joho/godotenv"
 	"github.com/kodacampmain/koda-b10-gin/internal/config"
 	"github.com/kodacampmain/koda-b10-gin/internal/router"
 )
@@ -17,6 +22,10 @@ import (
 // var users = []User{}
 
 func main() {
+	// load env
+	if err := godotenv.Load(); err != nil {
+		log.Fatal("failed to load env")
+	}
 	// inisialisasi server
 	srv := gin.Default()
 	// inisialisasi db
@@ -30,5 +39,14 @@ func main() {
 
 	router.InitRouter(srv, pool)
 	// jalankan
-	srv.Run("localhost:9000")
+	var host string
+	if runtime.GOOS == "windows" {
+		host = "localhost"
+	}
+	port, err := strconv.Atoi(os.Getenv("APP_PORT"))
+	if err != nil {
+		log.Fatal("invalid port", port)
+	}
+	// fmt.Println("dburl:", os.Getenv("DB_URL"))
+	srv.Run(fmt.Sprintf("%s:%d", host, port))
 }
