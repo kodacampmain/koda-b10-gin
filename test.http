@@ -85,3 +85,8 @@ x-permission: manage
 GET /token
 Host: {{HOST}}
 Authorization: Bearer {{Token}}
+
+### Upload
+POST /upload
+Host: {{HOST}}
+Content-Type: multipart/form-data

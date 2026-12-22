@@ -1,9 +1,13 @@
 package router
 
 import (
+	"fmt"
 	"log"
 	"net/http"
+	"path"
+	"regexp"
 	"slices"
+	"time"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"
@@ -14,6 +18,8 @@ import (
 
 func InitRouter(srv *gin.Engine, pool *pgxpool.Pool) {
 	srv.Use(middleware.Cors, middleware.Mid(1))
+	srv.Static("img", path.Join("public", "img"))
+	srv.Static("docs", path.Join("public", "docs"))
 	// setup route
 	srv.GET("/", func(c *gin.Context) {
 		// data := c.GetHeader("x-custom-header")
@@ -122,6 +128,52 @@ func InitRouter(srv *gin.Engine, pool *pgxpool.Pool) {
 			Data: gin.H{
 				"userid": userid,
 				"role":   role,
+			},
+		})
+	})
+	srv.POST("/upload", func(c *gin.Context) {
+		var body dto.ExpBody
+		if err := c.ShouldBindWith(&body, binding.FormMultipart); err != nil {
+			log.Println(err.Error())
+			c.JSON(http.StatusInternalServerError, dto.Response{
+				Msg: "internal server error",
+			})
+			return
+		}
+		// validasi lalu simpan file
+		// validasi ukuran dan mime type
+		// asumsi percaya sm filename (trust)
+		mime := body.Image.Header.Get("Content-Type")
+		r := regexp.MustCompile("image/(jpeg|png)")
+		// if mime != "image/png" {
+		if !r.Match([]byte(mime)) {
+			c.JSON(http.StatusUnprocessableEntity, dto.Response{
+				Msg: "image must be png/jpeg",
+			})
+			return
+		}
+		var maxSize = 2 * 1000 * 1000
+		if body.Image.Size > int64(maxSize) {
+			c.JSON(http.StatusUnprocessableEntity, dto.Response{
+				Msg: "image must be at most 2MB",
+			})
+			return
+		}
+		extName := path.Ext(body.Image.Filename)
+		filename := fmt.Sprintf("%d-%s%s", time.Now().UnixNano(), body.CustomName, extName)
+		dst := path.Join("public", "img", filename)
+		if err := c.SaveUploadedFile(body.Image, dst); err != nil {
+			log.Println(err.Error())
+			c.JSON(http.StatusInternalServerError, dto.Response{
+				Msg: "internal server error",
+			})
+			return
+		}
+		c.JSON(http.StatusOK, dto.Response{
+			Msg:     "ok",
+			Success: true,
+			Data: gin.H{
+				"path": dst,
 			},
 		})
 	})
