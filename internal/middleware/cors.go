@@ -19,11 +19,11 @@ func Cors(c *gin.Context) {
 	if slices.Contains(allowedOrigin, origin) {
 		c.Header("Access-Control-Allow-Origin", origin)
 	}
-	allowedMethods := []string{http.MethodGet, http.MethodPost, http.MethodHead, http.MethodPatch}
-	c.Header("Access-Control-Allow-Methods", strings.Join(allowedMethods, ", "))
-	allowedHeaders := []string{"Content-Type", "Content-Length"}
-	c.Header("Access-Control-Allow-Headers", strings.Join(allowedHeaders, ", "))
 	if c.Request.Method == http.MethodOptions {
+		allowedMethods := []string{http.MethodGet, http.MethodPost, http.MethodHead, http.MethodPatch}
+		c.Header("Access-Control-Allow-Methods", strings.Join(allowedMethods, ", "))
+		allowedHeaders := []string{"Content-Type", "Content-Length"}
+		c.Header("Access-Control-Allow-Headers", strings.Join(allowedHeaders, ", "))
 		c.AbortWithStatus(http.StatusNoContent)
 		return
 	}

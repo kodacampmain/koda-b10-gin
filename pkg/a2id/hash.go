@@ -6,7 +6,7 @@ import (
 	"encoding/base64"
 	"errors"
 	"fmt"
-	"strconv"
+	"log"
 	"strings"
 
 	"golang.org/x/crypto/argon2"
@@ -70,10 +70,13 @@ func (h *HashConfig) ComparePwd(hashedPwd string, password string) error {
 	if slHash[1] != "argon2id" {
 		return ErrWrongAlgorithm
 	}
-	if slHash[2] != strconv.Itoa(argon2.Version) {
+	var v int
+	fmt.Sscanf(slHash[2], "v=%d", &v)
+	if v != argon2.Version {
 		return ErrMismatchedVersion
 	}
-	if _, err := fmt.Sscanf(slHash[3], "m=%d,t=%d,p=%d", h.memory, h.time, h.threads); err != nil {
+	if _, err := fmt.Sscanf(slHash[3], "m=%d,t=%d,p=%d", &h.memory, &h.time, &h.threads); err != nil {
+		log.Println(err.Error())
 		return ErrInvalidConfig
 	}
 

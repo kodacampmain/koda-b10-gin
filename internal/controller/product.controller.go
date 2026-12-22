@@ -3,8 +3,6 @@ package controller
 import (
 	"errors"
 	"net/http"
-	"slices"
-	"strings"
 
 	"github.com/gin-gonic/gin"
 	"github.com/kodacampmain/koda-b10-gin/internal/apierror"
@@ -23,22 +21,22 @@ func NewProductController(ps service.ProductService) *ProductController {
 }
 
 func (p *ProductController) GetAll(c *gin.Context) {
-	permission := c.GetHeader("x-permission")
-	if permission == "" {
-		c.JSON(http.StatusUnauthorized, dto.Response{
-			Msg: "please login first",
-		})
-		return
-	}
-	permissions := strings.Split(permission, ", ")
-	if slices.IndexFunc(permissions, func(permit string) bool {
-		return permit == "products"
-	}) == -1 {
-		c.JSON(http.StatusForbidden, dto.Response{
-			Msg: "forbidden access",
-		})
-		return
-	}
+	// permission := c.GetHeader("x-permission")
+	// if permission == "" {
+	// 	c.JSON(http.StatusUnauthorized, dto.Response{
+	// 		Msg: "please login first",
+	// 	})
+	// 	return
+	// }
+	// permissions := strings.Split(permission, ", ")
+	// if slices.IndexFunc(permissions, func(permit string) bool {
+	// 	return permit == "products"
+	// }) == -1 {
+	// 	c.JSON(http.StatusForbidden, dto.Response{
+	// 		Msg: "forbidden access",
+	// 	})
+	// 	return
+	// }
 	products, err := p.ps.GetAll(c.Request.Context())
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, dto.Response{
@@ -54,22 +52,22 @@ func (p *ProductController) GetAll(c *gin.Context) {
 	})
 }
 func (p *ProductController) GetById(c *gin.Context) {
-	permission := c.GetHeader("x-permission")
-	if permission == "" {
-		c.JSON(http.StatusUnauthorized, dto.Response{
-			Msg: "please login first",
-		})
-		return
-	}
-	permissions := strings.Split(permission, ", ")
-	if slices.IndexFunc(permissions, func(permit string) bool {
-		return permit == "product"
-	}) == -1 {
-		c.JSON(http.StatusForbidden, dto.Response{
-			Msg: "forbidden access",
-		})
-		return
-	}
+	// permission := c.GetHeader("x-permission")
+	// if permission == "" {
+	// 	c.JSON(http.StatusUnauthorized, dto.Response{
+	// 		Msg: "please login first",
+	// 	})
+	// 	return
+	// }
+	// permissions := strings.Split(permission, ", ")
+	// if slices.IndexFunc(permissions, func(permit string) bool {
+	// 	return permit == "product"
+	// }) == -1 {
+	// 	c.JSON(http.StatusForbidden, dto.Response{
+	// 		Msg: "forbidden access",
+	// 	})
+	// 	return
+	// }
 	id := c.Param("id")
 	// price := c.Query("price")
 	product, err := p.ps.GetById(c.Request.Context(), id)

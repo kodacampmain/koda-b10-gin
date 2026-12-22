@@ -26,10 +26,10 @@ func (a *AuthRepo) Register(ctx context.Context, username string, hashedPwd stri
 }
 
 func (a *AuthRepo) GetUser(ctx context.Context, username string) (model.User, error) {
-	sql := "SELECT username, password, role FROM users WHERE username=$1"
+	sql := "SELECT id, username, password, role FROM users WHERE username=$1"
 	args := []any{username}
 	var user model.User
-	if err := a.pool.QueryRow(ctx, sql, args...).Scan(&user.Username, &user.Password, &user.Role); err != nil {
+	if err := a.pool.QueryRow(ctx, sql, args...).Scan(&user.Id, &user.Username, &user.Password, &user.Role); err != nil {
 		log.Println(err.Error())
 		if errors.Is(err, pgx.ErrNoRows) {
 			return model.User{}, err

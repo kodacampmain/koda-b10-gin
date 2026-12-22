@@ -4,6 +4,7 @@ import "errors"
 
 var ErrDuplicate = errors.New("username already used")
 var ErrFailedRegister = errors.New("register failed")
+var ErrWrongUsernameOrPassword = errors.New("username or password is wrong")
 
 type userError struct {
 	Code  int

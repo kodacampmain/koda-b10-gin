@@ -1,5 +1,5 @@
 @HOST=localhost:9000
-
+@Token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJrb2RhIiwiZXhwIjoxNzk3OTM1MjgwLCJ1c2VyX2lkIjoiZTIxZDA0MjctNjUxZi00MjdjLTllM2YtOGFmMGZiY2RkZWMyIiwicm9sZSI6ImFkbWluIn0.fstN3HIdmWZO4-ILmiMoWiMF3fGNRPWyl8-vUqcbodI
 ### Get pesan hello
 GET /
 Host: {{HOST}}
@@ -56,6 +56,16 @@ Content-Type: application/json
     "password": "12345"
 }
 
+### Login
+POST /auth
+Host: {{HOST}}
+Content-Type: application/json
+
+{
+    "username": "dako",
+    "password": "12345"
+}
+
 ### tes otorisasi via x-permission: products
 GET /products
 Host: {{HOST}}
@@ -65,3 +75,13 @@ x-permission: products
 GET /products/{{id}}
 Host: {{HOST}}
 x-permission: products, product
+
+### update movies
+PATCH /movies/{{id}}
+Host: {{HOST}}
+x-permission: manage
+
+### with authorization
+GET /token
+Host: {{HOST}}
+Authorization: Bearer {{Token}}

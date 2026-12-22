@@ -101,4 +101,30 @@ func InitRouter(srv *gin.Engine, pool *pgxpool.Pool) {
 	// 	c.Header("Access-Control-Allow-Headers", strings.Join(allowedHeaders, ", "))
 	// 	c.AbortWithStatus(http.StatusNoContent)
 	// })
+	srv.GET("/token", middleware.CheckToken, func(c *gin.Context) {
+		userid, exists := c.Get("userid")
+		if !exists {
+			c.JSON(http.StatusUnauthorized, dto.Response{
+				Msg: "please login again",
+			})
+			return
+		}
+		role, exists := c.Get("role")
+		if !exists {
+			c.JSON(http.StatusUnauthorized, dto.Response{
+				Msg: "please login again",
+			})
+			return
+		}
+		c.JSON(http.StatusOK, dto.Response{
+			Msg:     "ok",
+			Success: true,
+			Data: gin.H{
+				"userid": userid,
+				"role":   role,
+			},
+		})
+	})
 }
+
+// func GetFromContext()

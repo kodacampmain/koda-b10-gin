@@ -22,7 +22,7 @@ func NewAuthController(as *service.AuthService) *AuthController {
 
 func (a *AuthController) Register(c *gin.Context) {
 	// bind body
-	var body dto.Register
+	var body dto.Auth
 	if err := c.ShouldBindWith(&body, binding.JSON); err != nil {
 		log.Println(err.Error())
 		c.JSON(http.StatusInternalServerError, dto.Response{
@@ -53,5 +53,40 @@ func (a *AuthController) Register(c *gin.Context) {
 	c.JSON(http.StatusCreated, dto.Response{
 		Msg:     "register success",
 		Success: true,
+	})
+}
+
+func (a *AuthController) Login(c *gin.Context) {
+	// bind body
+	var body dto.Auth
+	if err := c.ShouldBindWith(&body, binding.JSON); err != nil {
+		log.Println(err.Error())
+		c.JSON(http.StatusInternalServerError, dto.Response{
+			Msg:     "internal server error",
+			Success: false,
+		})
+		return
+	}
+	// jalankan service
+	jwt, err := a.as.UserLogin(c.Request.Context(), body)
+	if err != nil {
+		log.Println(err.Error())
+		if errors.Is(err, apierror.ErrWrongUsernameOrPassword) {
+			c.JSON(http.StatusBadRequest, dto.Response{
+				Msg: err.Error(),
+			})
+			return
+		}
+		c.JSON(http.StatusInternalServerError, dto.Response{
+			Msg: "internal server error",
+		})
+		return
+	}
+	c.JSON(http.StatusOK, dto.Response{
+		Msg:     "Login Success",
+		Success: true,
+		Data: dto.LoginResponse{
+			Token: jwt,
+		},
 	})
 }
