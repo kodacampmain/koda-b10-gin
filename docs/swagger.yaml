@@ -1,0 +1,237 @@
+basePath: /
+definitions:
+  dto.Auth:
+    properties:
+      password:
+        example: "12345"
+        type: string
+      username:
+        example: kodako
+        type: string
+    type: object
+  dto.LoginError:
+    properties:
+      message:
+        example: username or password is wrong
+        type: string
+      success:
+        example: false
+        type: boolean
+    type: object
+  dto.LoginResponse:
+    properties:
+      token:
+        example: access-token
+        type: string
+    type: object
+  dto.LoginSuccess:
+    properties:
+      data:
+        $ref: '#/definitions/dto.LoginResponse'
+      message:
+        example: login success
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.RegisterError:
+    properties:
+      message:
+        example: username already used
+        type: string
+      success:
+        example: false
+        type: boolean
+    type: object
+  dto.RegisterSuccess:
+    properties:
+      message:
+        example: register success
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.Response:
+    properties:
+      data: {}
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  dto.ResponseInternalServerError:
+    properties:
+      message:
+        example: internal server error
+        type: string
+      success:
+        example: false
+        type: boolean
+    type: object
+  router.UnauthorizedResponse:
+    properties:
+      message:
+        example: please login again
+        type: string
+      success:
+        example: false
+        type: boolean
+    type: object
+  router.UploadData:
+    properties:
+      path:
+        example: /img/your-image-url.jpeg
+        type: string
+    type: object
+  router.UploadSuccess:
+    properties:
+      data:
+        $ref: '#/definitions/router.UploadData'
+      message:
+        example: ok
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+  router.UploadValidationError:
+    properties:
+      message:
+        example: image must be at most 2MB,image must be png/jpeg
+        type: string
+      success:
+        example: false
+        type: boolean
+    type: object
+host: localhost:9000
+info:
+  contact: {}
+  description: Koda Batch 10
+  license:
+    name: MIT
+    url: https://choosealicense.com/licenses/mit/
+  title: Koda B10 Gin
+  version: "1.0"
+paths:
+  /auth:
+    post:
+      consumes:
+      - application/json
+      description: login as existing user by registering using username and password
+      parameters:
+      - description: Login Body
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.Auth'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.LoginSuccess'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.LoginError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ResponseInternalServerError'
+      summary: Login as user
+      tags:
+      - Auth
+  /auth/new:
+    post:
+      consumes:
+      - application/json
+      description: creating new user by registering using username and password
+      parameters:
+      - description: Register Body
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.Auth'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.RegisterSuccess'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/dto.RegisterError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ResponseInternalServerError'
+      summary: Create New User
+      tags:
+      - Auth
+  /token:
+    get:
+      description: check token from header
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/router.UnauthorizedResponse'
+      security:
+      - Bearer Token: []
+      summary: Use token
+      tags:
+      - token
+  /upload:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Uploading an image with maximum size of 2MB
+      parameters:
+      - example: koda,dako
+        in: formData
+        name: custom-name
+        required: true
+        type: string
+      - description: Upload File
+        in: formData
+        name: image
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/router.UploadSuccess'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/router.UploadValidationError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ResponseInternalServerError'
+      summary: File Upload
+      tags:
+      - Upload
+securityDefinitions:
+  Bearer Token:
+    description: Token Authorization for Access
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

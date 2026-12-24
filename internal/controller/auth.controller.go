@@ -20,6 +20,18 @@ func NewAuthController(as *service.AuthService) *AuthController {
 	return &AuthController{as: as}
 }
 
+// Register
+//
+//	@Summary		Create New User
+//	@Description	creating new user by registering using username and password
+//	@Tags			Auth
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body	dto.Auth	true	"Register Body"
+//	@Success		201	{object}	dto.RegisterSuccess
+//	@Failure		500	{object}	dto.ResponseInternalServerError
+//	@Failure		409	{object}	dto.RegisterError
+//	@Router			/auth/new [post]
 func (a *AuthController) Register(c *gin.Context) {
 	// bind body
 	var body dto.Auth
@@ -56,6 +68,18 @@ func (a *AuthController) Register(c *gin.Context) {
 	})
 }
 
+// Login
+//
+//	@Summary		Login as user
+//	@Description	login as existing user by registering using username and password
+//	@Tags			Auth
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body	dto.Auth	true	"Login Body"
+//	@Success		200	{object}	dto.LoginSuccess
+//	@Failure		500	{object}	dto.ResponseInternalServerError
+//	@Failure		400	{object}	dto.LoginError
+//	@Router			/auth [post]
 func (a *AuthController) Login(c *gin.Context) {
 	// bind body
 	var body dto.Auth

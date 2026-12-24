@@ -13,14 +13,20 @@ import (
 	"github.com/kodacampmain/koda-b10-gin/internal/router"
 )
 
-// type MoviesResponse struct {
-// 	BaseResponse
-// 	Data []Movies
-// }
+// @title							Koda B10 Gin
+// @version							1.0
+// @description						Koda Batch 10
 
-// type User struct {}
-// var users = []User{}
+// @host							localhost:9000
+// @basePath						/
 
+// @license.name					MIT
+// @license.url						https://choosealicense.com/licenses/mit/
+
+// @securityDefinitions.apikey 		Bearer Token
+// @in								header
+// @name							Authorization
+// @description						Token Authorization for Access
 func main() {
 	// load env
 	if err := godotenv.Load(); err != nil {
