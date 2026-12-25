@@ -12,11 +12,12 @@ import (
 func initProductRouter(srv *gin.Engine, pool *pgxpool.Pool) {
 	productRouter := srv.Group("products")
 
-	productRepository := repository.NewProductRepository(pool)
-	productService := service.NewProductService(productRepository)
+	productRepository := repository.NewProductRepository()
+	productService := service.NewProductService(productRepository, pool)
 	productController := controller.NewProductController(*productService)
 
 	// productRouter.Use()
 	productRouter.GET("/", middleware.ProductPermit("products"), productController.GetAll)
 	productRouter.GET("/:id", middleware.ProductPermit("product"), productController.GetById)
+	productRouter.POST("/", productController.AddProduct)
 }

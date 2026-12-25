@@ -90,3 +90,16 @@ Authorization: Bearer {{Token}}
 POST /upload
 Host: {{HOST}}
 Content-Type: multipart/form-data
+
+### Add Product
+POST /products
+Host: {{HOST}}
+Content-Type: application/json
+
+{
+    "name": "Minuman energi dewa",
+    "stock": 10,
+    "price": 25000,
+    "categoryId": 4,
+    "suppliers": [7,12]
+}

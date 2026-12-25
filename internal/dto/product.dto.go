@@ -6,4 +6,5 @@ type Product struct {
 	Price      int    `json:"price"`
 	Stock      int    `json:"stock"`
 	CategoryId *int   `json:"categoryId"`
+	Suppliers  []int  `json:"suppliers"`
 }
